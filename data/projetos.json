@@ -1,0 +1,13 @@
+[
+  {
+    "id": "hub",
+    "titulo": "HUB — um time de agentes de IA",
+    "resumo": "Um líder coordena agentes especializados (design, jurídico, desenvolvimento, testes, segurança) que entregam em etapas, com aprovação humana antes de publicar.",
+    "tags": ["IA", "Agentes", "Automação", "Fluxos"],
+    "imagem": "assets/img/capa-hub.svg",
+    "links": [],
+    "data": "2026-12",
+    "destaque": true,
+    "pagina": "projetos/hub.html"
+  }
+]

@@ -1,0 +1,22 @@
+# Segredos
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.log
+
+# Dependencias / saida (nao usadas hoje, por precaucao)
+node_modules/
+_site/
+dist/
+
+# Material de trabalho que nao deve ir ao site publico
+*.pdf

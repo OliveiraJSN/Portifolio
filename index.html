@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>João Oliveira — Sistemas, Automação &amp; Engenharia de Dados</title>
+  <meta name="description" content="Portfólio de João Oliveira: projetos de sistemas, automação e engenharia de dados.">
+  <link rel="canonical" href="https://oliveirajsn.github.io/Portifolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="João Oliveira — Sistemas, Automação &amp; Engenharia de Dados">
+  <meta property="og:description" content="Portfólio de João Oliveira: projetos de sistemas, automação e engenharia de dados.">
+  <meta property="og:url" content="https://oliveirajsn.github.io/Portifolio/">
+  <!-- og:image: adicionar quando houver PNG 1200x630 (ver README/observações) -->
+  <meta name="theme-color" content="#2d5a3a">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <script src="assets/js/theme.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="#sobre" aria-label="João Oliveira — início">
+        <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <circle cx="32" cy="32" r="31" style="fill:var(--accent-fill)"/>
+          <text x="32" y="39" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="22" style="fill:var(--on-accent)">JSN</text>
+        </svg>
+      </a>
+      <div class="header-actions">
+        <nav class="site-nav" aria-label="Principal">
+          <a href="#sobre">Sobre</a>
+          <a href="#projetos">Projetos</a>
+          <a href="#contato">Contato</a>
+        </nav>
+        <button type="button" class="theme-toggle" id="tema-toggle" aria-label="Alternar tema claro/escuro" aria-pressed="false" hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero container" id="sobre" aria-labelledby="t-nome">
+      <div class="hero-grid">
+        <div>
+          <p class="hero-kicker mono">Sistemas · Automação · Engenharia de Dados</p>
+          <h1 id="t-nome">João Oliveira</h1>
+          <p class="hero-sub">Construo sistemas e automações que funcionam em silêncio.</p>
+          <!-- Bio curta (2–3 linhas): aguardando texto do João. -->
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#projetos">Ver projetos</a>
+            <a class="btn" href="#contato">Entrar em contato</a>
+          </div>
+          <ul class="badges" aria-label="Tecnologias">
+            <li class="badge">Python</li>
+            <li class="badge">SQL</li>
+            <li class="badge">Power BI</li>
+            <li class="badge">MongoDB</li>
+            <li class="badge">Apps Script</li>
+          </ul>
+        </div>
+        <div class="hero-avatar" role="img" aria-label="Monograma JSN">
+          <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+            <rect width="64" height="64" style="fill:var(--surface)"/>
+            <text x="32" y="39" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="20" style="fill:var(--accent)">JSN</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projetos" aria-labelledby="t-projetos">
+      <div class="container">
+        <h2 id="t-projetos">Projetos</h2>
+        <p class="muted">O que estou construindo e aprendendo.</p>
+        <div id="lista-projetos" aria-live="polite" aria-busy="true">
+          <p class="status-msg">Carregando projetos…</p>
+        </div>
+        <noscript>
+          <p class="status-msg">É preciso JavaScript para listar os projetos. <a href="https://github.com/OliveiraJSN" rel="noopener noreferrer">Veja meu GitHub</a>.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="section" id="contato" aria-labelledby="t-contato">
+      <div class="container">
+        <h2 id="t-contato">Contato</h2>
+        <p class="muted">Prefere conversar? Escolha um canal.</p>
+        <!-- E-mail e LinkedIn: adicionar aqui quando o João liberar (copiar o <li> do GitHub). -->
+        <ul class="contact-list">
+          <li>
+            <a href="https://github.com/OliveiraJSN" target="_blank" rel="noopener noreferrer">
+              <span>GitHub<span class="sr-only"> (abre em nova aba)</span></span>
+              <span class="valor">github.com/OliveiraJSN</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>© 2026 João Oliveira</p>
+      <p><a href="#sobre">Voltar ao topo</a></p>
+      <p>Feito com HTML, CSS e JS puro.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
