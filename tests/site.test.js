@@ -58,7 +58,7 @@ const lum = (h) => {
 const cr = (a, b) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 const pares = [
   ['claro texto/bg', '#1a1d20', '#fafafa', 4.5], ['claro muted/bg', '#566274', '#fafafa', 4.5], ['claro muted/surface', '#566274', '#ffffff', 4.5],
-  ['claro accent/bg', '#2d5a3a', '#fafafa', 4.5], ['claro btn', '#ffffff', '#2d5a3a', 4.5], ['claro border-strong/bg (UI 3:1)', '#94a3b8', '#fafafa', 3],
+  ['claro accent/bg', '#2d5a3a', '#fafafa', 4.5], ['claro btn', '#ffffff', '#2d5a3a', 4.5], ['claro border-strong/bg (UI 3:1)', '#738095', '#fafafa', 3],
   ['escuro texto/bg', '#e6e1da', '#121417', 4.5], ['escuro muted/bg', '#8c96a3', '#121417', 4.5], ['escuro muted/surface', '#8c96a3', '#1c2026', 4.5],
   ['escuro accent/surface', '#6fa882', '#1c2026', 4.5], ['escuro btn', '#121417', '#528a64', 4.5], ['escuro border-strong/bg (UI 3:1)', '#5b6573', '#121417', 3],
 ];

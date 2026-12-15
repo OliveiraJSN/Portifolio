@@ -13,7 +13,23 @@
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
+  // Troca a capa conforme o tema: <img data-capa-clara="..." data-capa-escura="...">.
+  // (SVG dentro de <img> não enxerga data-theme, então o src é escolhido aqui.)
+  function aplicarCapas() {
+    var escuro = temaAtual() === 'dark';
+    var imgs = document.querySelectorAll('img[data-capa-clara][data-capa-escura]');
+    for (var i = 0; i < imgs.length; i++) {
+      var alvo = imgs[i].getAttribute(escuro ? 'data-capa-escura' : 'data-capa-clara');
+      if (alvo && imgs[i].getAttribute('src') !== alvo) imgs[i].setAttribute('src', alvo);
+    }
+  }
+  window.aplicarCapas = aplicarCapas;
+  try {
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', aplicarCapas);
+  } catch (e) { /* navegador antigo: ignora */ }
+
   document.addEventListener('DOMContentLoaded', function () {
+    aplicarCapas();
     var botao = document.getElementById('tema-toggle');
     if (!botao) return;
     botao.hidden = false;
@@ -21,6 +37,7 @@
     botao.addEventListener('click', function () {
       var novo = temaAtual() === 'dark' ? 'light' : 'dark';
       raiz.setAttribute('data-theme', novo);
+      aplicarCapas();
       botao.setAttribute('aria-pressed', String(novo === 'dark'));
       try { localStorage.setItem(CHAVE, novo); } catch (e) { /* ignora */ }
     });

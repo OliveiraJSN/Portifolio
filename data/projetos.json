@@ -5,6 +5,8 @@
     "resumo": "Um líder coordena agentes especializados (design, jurídico, desenvolvimento, testes, segurança) que entregam em etapas, com aprovação humana antes de publicar.",
     "tags": ["IA", "Agentes", "Automação", "Fluxos"],
     "imagem": "assets/img/capa-hub.svg",
+    "imagem_clara": "assets/img/capa-hub-light.svg",
+    "imagem_escura": "assets/img/capa-hub-dark.svg",
     "links": [],
     "data": "2026-12",
     "destaque": true,

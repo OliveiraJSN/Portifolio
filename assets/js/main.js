@@ -48,6 +48,11 @@
       img.src = capa;
       img.alt = '';
       img.loading = 'lazy';
+      var clara = urlSegura(p.imagem_clara), escura = urlSegura(p.imagem_escura);
+      if (clara && escura) {
+        img.setAttribute('data-capa-clara', clara);
+        img.setAttribute('data-capa-escura', escura);
+      }
       card.append(img);
     }
 
@@ -129,6 +134,10 @@
     lista.setAttribute('aria-busy', 'false');
   }
 
+  function abertoPorArquivo() {
+    return typeof location !== 'undefined' && location.protocol === 'file:';
+  }
+
   function carregar() {
     fetch('data/projetos.json', { cache: 'no-cache' })
       .then(function (r) {
@@ -144,9 +153,14 @@
         lista.setAttribute('data-count', String(validos.length));
         ordenar(validos).forEach(function (p) { lista.append(montarCard(p)); });
         lista.setAttribute('aria-busy', 'false');
+        if (typeof window !== 'undefined' && typeof window.aplicarCapas === 'function') window.aplicarCapas();
       })
       .catch(function () {
-        mensagem('Não foi possível carregar os projetos. Recarregue a página ou', true);
+        if (abertoPorArquivo()) {
+          mensagem('Abra pelo servidor local (scripts/serve.ps1) ou pelo site publicado.', false);
+        } else {
+          mensagem('Não foi possível carregar os projetos. Recarregue a página ou', true);
+        }
       });
   }
 
