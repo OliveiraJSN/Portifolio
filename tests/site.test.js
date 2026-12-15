@@ -152,6 +152,67 @@ const links = (l) => { const c = []; l.walk((n) => n.tagName === 'a' && c.push(n
   const h3 = []; l.walk((n) => n.tagName === 'h3' && h3.push(n.textContent));
   t('ordenação: mais recente primeiro', h3[0] === 'b');
 
+  // ---------- 4. T-15: ajustes de contato, capa, tema e aviso file:// ----------
+  const idx = ler('index.html');
+  const hrefsIdx = [...idx.matchAll(/<a [^>]*href="([^"]+)"/g)].map((m) => m[1]);
+  for (const h of ['https://github.com/OliveiraJSN', 'mailto:jsntech.br@gmail.com',
+    'https://www.linkedin.com/in/jo%C3%A3o-oliveira-santos-neto-249282209/', 'https://wa.me/5541995379399'])
+    t('contato: link presente ' + h, hrefsIdx.includes(h));
+  t('contato: seção #contato e nav apontam para ela', /id="contato"/.test(idx) && /href="#contato"/.test(idx));
+  const wa = /<a class="btn-icone"[^>]*>/.exec(idx);
+  t('WhatsApp: aria-label, noopener e svg inline', !!wa && /aria-label="[^"]+"/.test(wa[0]) && /noopener/.test(wa[0]) && /<a class="btn-icone"[\s\S]*?<svg[\s\S]*?<\/svg>/.test(idx));
+  t('WhatsApp: whatsapp.svg existe e é SVG', /<svg/.test(ler('assets/img/whatsapp.svg')));
+
+  // Capas: cada versão cobre 100% da área com fundo e o escuro não tem fundo claro
+  const claro = ler('assets/img/capa-hub-light.svg'), escuro = ler('assets/img/capa-hub-dark.svg'), base = ler('assets/img/capa-hub.svg');
+  for (const [n, s] of [['light', claro], ['dark', escuro], ['base', base]]) {
+    t('capa ' + n + ': retângulo de fundo cobre 640x360', /<rect[^>]*width="640"[^>]*height="360"/.test(s));
+    t('capa ' + n + ': sem <image>/script', !/<image|<script|onload=/i.test(s));
+  }
+  t('capa dark: fundo escuro (#1c2026), sem #fff/#fafafa/#f1f5f2 como fundo', /fill="#1c2026"/.test(escuro) && !/fill="(#fff|#ffffff|#fafafa|#f1f5f2)"[^>]*width="640"/i.test(escuro));
+  t('capa base: tem variante escura via prefers-color-scheme', /prefers-color-scheme:\s*dark[\s\S]*#1c2026/.test(base));
+  t('capa light: fundo claro', /\.bg\{fill:#f1f5f2\}/.test(claro));
+  t('projetos.json: imagem_clara/escura existem', dados.every((p) => !p.imagem_clara || (fs.existsSync(path.join(raiz, p.imagem_clara)) && fs.existsSync(path.join(raiz, p.imagem_escura)))));
+  const hub = ler('projetos/hub.html');
+  t('hub.html: capa com par claro/escuro existentes', ['capa-hub-light.svg', 'capa-hub-dark.svg'].every((f) => hub.includes(f) && fs.existsSync(path.join(raiz, 'assets/img', f))));
+
+  // theme.js: troca do src conforme tema
+  function rodarTema(salvo, sistemaEscuro) {
+    const img = { attrs: { 'data-capa-clara': 'L.svg', 'data-capa-escura': 'D.svg', src: 'base.svg' },
+      getAttribute(k) { return this.attrs[k] === undefined ? null : this.attrs[k]; }, setAttribute(k, v) { this.attrs[k] = v; } };
+    const raizEl = { a: {}, getAttribute(k) { return this.a[k] === undefined ? null : this.a[k]; }, setAttribute(k, v) { this.a[k] = v; } };
+    let clique; const botao = { hidden: true, setAttribute() {}, addEventListener(_, f) { clique = f; } };
+    let dcl;
+    const c = { document: { documentElement: raizEl, querySelectorAll: () => [img], getElementById: () => botao, addEventListener: (_, f) => { dcl = f; } },
+      localStorage: { getItem: () => salvo, setItem() {} }, window: { matchMedia: () => ({ matches: sistemaEscuro, addEventListener() {} }) } };
+    c.window.document = c.document; vm.createContext(c);
+    vm.runInContext(ler('assets/js/theme.js'), c); dcl();
+    return { img, botao, clique };
+  }
+  let r = rodarTema(null, true); t('tema: sistema escuro -> capa escura', r.img.attrs.src === 'D.svg');
+  r = rodarTema(null, false); t('tema: sistema claro -> capa clara', r.img.attrs.src === 'L.svg');
+  r = rodarTema('light', true); t('tema: escolha "claro" vence sistema escuro (sem faixa escura/branca trocada)', r.img.attrs.src === 'L.svg');
+  r = rodarTema('dark', false); t('tema: escolha "escuro" vence sistema claro', r.img.attrs.src === 'D.svg');
+  r = rodarTema('lixo', false); t('tema: valor salvo inválido é ignorado', r.img.attrs.src === 'L.svg');
+  r = rodarTema(null, false); r.clique(); r.clique(); t('tema: clique duplo volta ao tema original', r.img.attrs.src === 'L.svg' && r.botao.hidden === false);
+  // localStorage lançando erro não quebra
+  { let ok2 = true; try { const c = { document: { documentElement: { getAttribute: () => null, setAttribute() {} }, addEventListener() {}, querySelectorAll: () => [] }, localStorage: { getItem() { throw new Error('x'); } }, window: { matchMedia: () => ({ matches: false, addEventListener() {} }) } }; vm.createContext(c); vm.runInContext(ler('assets/js/theme.js'), c); } catch (e) { ok2 = false; }
+    t('tema: localStorage bloqueado não quebra', ok2); }
+
+  // main.js em file://: aviso específico; em http: mensagem normal
+  async function rodarProto(proto, resp) {
+    const lista = new No('div');
+    const c = { document: { getElementById: () => lista, createElement: (x) => new No(x) }, fetch: resp, location: { protocol: proto }, console };
+    vm.createContext(c); vm.runInContext(ler('assets/js/main.js'), c); await new Promise((q) => setTimeout(q, 30)); return lista;
+  }
+  l = await rodarProto('file:', () => Promise.reject(new TypeError('Failed to fetch')));
+  t('file://: aviso de servidor local', /servidor local/.test(l.textContent) && /serve\.ps1/.test(l.textContent));
+  t('file://: scripts/serve.ps1 existe', fs.existsSync(path.join(raiz, 'scripts/serve.ps1')));
+  l = await rodarProto('https:', () => Promise.reject(new TypeError('x')));
+  t('https: erro normal (sem aviso de file://)', /Não foi possível/.test(l.textContent) && !/servidor local/.test(l.textContent));
+  l = await rodarProto('file:', ok(dados));
+  t('file:// com fetch ok: renderiza cards normalmente', cards(l).length === 1);
+
   console.log('\n' + (total - falhas) + '/' + total + ' passaram');
   process.exit(falhas ? 1 : 0);
 })();
