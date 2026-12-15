@@ -1,11 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Capa do projeto HUB: monograma JSN sobre grade fina">
+  <style>
+    .bg{fill:#f1f5f2}.grid{stroke:#94a3b8;stroke-opacity:.35}.dot{fill:#2d5a3a}.mono{fill:#fff}
+    @media (prefers-color-scheme: dark){.bg{fill:#1c2026}.grid{stroke:#5b6573;stroke-opacity:.5}.dot{fill:#6fa882}.mono{fill:#121417}}
+  </style>
   <defs>
     <pattern id="g" width="40" height="40" patternUnits="userSpaceOnUse">
-      <path d="M40 0H0V40" fill="none" stroke="#94a3b8" stroke-opacity=".35"/>
+      <path class="grid" d="M40 0H0V40" fill="none"/>
     </pattern>
   </defs>
-  <rect width="640" height="360" fill="#f1f5f2"/>
+  <rect class="bg" width="640" height="360"/>
   <rect width="640" height="360" fill="url(#g)"/>
-  <circle cx="320" cy="180" r="70" fill="#2d5a3a"/>
-  <text x="320" y="196" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="48" fill="#fff">JSN</text>
+  <circle class="dot" cx="320" cy="180" r="70"/>
+  <text class="mono" x="320" y="196" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-weight="700" font-size="48">JSN</text>
 </svg>
